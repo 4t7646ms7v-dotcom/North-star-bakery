@@ -1,4 +1,4 @@
-alert("Javascript is working");
+
 let breadButton=document.getElementById("breadFavorite")
 
 let cookieButton=document.getElementById("cookieFavorite")
