@@ -30,7 +30,6 @@ cookieButton.addEventListener("click", function() {
 cakeButton.addEventListener("click", function() { 
   if(!favorites.includes("Cakes")) { 
     favorites.push("Cakes");
-    cakeButton.toggle();
     cakeButton.textContent="Added to Favorites";
     localStorage.setItem("favorites", JSON.stringify(favorites))
   }});
