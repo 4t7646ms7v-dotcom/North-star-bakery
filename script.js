@@ -19,7 +19,15 @@ breadbutton.addEventListener("click", function () {
     localStorage.setItem("favorites", JSON.stringify(favorites));
 
 cookieButton.addEventListener("click", function() { 
-  if (!favorites.includes("Cookies")) {
-    favorites.push("Cookies"); 
+  if (!favorites.includes("Cookies and Pastries")) {
+    favorites.push("Cookies and Pastries"); 
   cookieButton.textContent="Added to Favorites";
     localStorage.setItem("favorites", JSON.stringify(favorites));
+
+cakeButton.addEventListener("click", function() { 
+  if(!favorites.includes("Cakes")) { 
+    favorites.push("Cakes");
+    cakeButton.textContent="Added to Favorites";
+    localStorage.setItem("favorites", JSON.stringify(favorites))
+  }});
+    
