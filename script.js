@@ -30,4 +30,13 @@ cakeButton.addEventListener("click", function() {
     cakeButton.textContent="Added to Favorites";
     localStorage.setItem("favorites", JSON.stringify(favorites))
   }});
+if (favorites.includes("Breads")){
+  breadButton.textContent=("Added to Favorites");}
+
+if (favorites.includes("Cookies and Pastries")) { 
+  cookieButton.textContent=("Added to Favorites");}
+
+if (favorites.includes("Cakes")){ 
+  cakeButton.textContent=("Added to Favorites");}
+  
     
