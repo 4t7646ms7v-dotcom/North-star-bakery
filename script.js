@@ -16,8 +16,14 @@ breadButton.addEventListener("click", function () {
   if (!favorites.includes("Breads")) { 
     favorites.push("Breads");
     breadButton.textContent="Added to Favorites";
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }});
+  } else { favorites= favorites.filter(function(product) {
+    return product !=="Breads";
+  });
+  breadButton.textContent="Add To Favorites";
+         }
+  
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+});
     
 
 cookieButton.addEventListener("click", function() { 
