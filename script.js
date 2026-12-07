@@ -21,8 +21,7 @@ breadButton.addEventListener("click", function () {
   });
   breadButton.textContent="Add To Favorites";
          }
-  
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+ localStorage.setItem("favorites", JSON.stringify(favorites));
 });
     
 
@@ -42,11 +41,14 @@ cakeButton.addEventListener("click", function() {
   if(!favorites.includes("Cakes")) { 
     favorites.push("Cakes");
     cakeButton.textContent="Added to Favorites";
-    localStorage.setItem("favorites", JSON.stringify(favorites))
-  }});
-if (favorites.includes("Breads")){
-  breadButton.textContent=("Added to Favorites");}
-
+  } else { favorites=favorites.filter(function(product) {
+    return product !== "Cakes";
+  });
+     cakeButton.textContent="Add to Favorites";    
+         }
+          localStorage.setItem("favorites", JSON.stringify(favorites));
+         });
+  
 if (favorites.includes("Cookies and Pastries")) { 
   cookieButton.textContent=("Added to Favorites");}
 
