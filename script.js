@@ -30,8 +30,13 @@ cookieButton.addEventListener("click", function() {
   if (!favorites.includes("Cookies and Pastries")) {
     favorites.push("Cookies and Pastries"); 
   cookieButton.textContent="Added to Favorites";
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }});
+  } else { favorites=favorites.filter(function(product) {
+    return product !== "Cookies and Pastries";
+  });
+  cookieButton.textContent="Add to Favorites";
+         }
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+});
 
 cakeButton.addEventListener("click", function() { 
   if(!favorites.includes("Cakes")) { 
