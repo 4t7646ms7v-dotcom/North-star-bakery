@@ -1,7 +1,7 @@
-let contactForm=document.getElementByd("contactForm");
+let contactForm=document.getElementById("contactForm");
 let request=document.getElementById("request");
 let pickup=document.getElementById("pickup");
-let details=document.getElementById("details";
+let details=document.getElementById("details");
 
 contactForm.addEventListener("submit", function(event) {
   event.preventDefault();
