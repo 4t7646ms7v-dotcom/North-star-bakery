@@ -25,7 +25,7 @@ let pickupDate=new Date(pickup.value+"T00:00:00");
    return; }
 
   }
-alert("Thank you for your request it has been received successfully");
+alert("Thank you. Your request has been submitted successfully.");
   contactForm.reset()
    
    
