@@ -21,7 +21,7 @@ let today=new Date();
 let pickupDate=new Date(pickup.value+"T00:00:00");
 
  if (pickupDate < today) {
-     alert("Pickup date cannot be in the past");
+     alert("Pickup date cannot be in the past.");
    return; }
 
 
