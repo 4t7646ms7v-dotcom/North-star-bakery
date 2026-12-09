@@ -11,7 +11,7 @@ if (request.value==="preorder") {
     return; }
 
 if (details.value==="") {
-  alert("Please enter  item details.");
+  alert("Please enter your questions.");
   return;}
 
 let today=new Date();
@@ -24,7 +24,16 @@ let pickupDate=new Date(pickup.value+"T00:00:00");
      alert("Pickup date cannot be in the past");
    return; }
 
+
   }
+
+else if(request.value==="question") {
+   if(details.value==="") {
+     alert("Please fill in empty fields");
+     return;
+   }
+}
+  
 alert("Thank you. Your request has been submitted successfully.");
   contactForm.reset()
    
