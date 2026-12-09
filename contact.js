@@ -15,5 +15,6 @@ if (details.value==="") {
   return;}
   
   }
+});
     
 
