@@ -23,4 +23,8 @@ label { display: block;
         margin-bottom: 5px;}
 @media (min-width: 700px) { nav ul {flex-direction: row;}
                           }
-        
+
+.error { color:red;
+       font-size:14px;
+       margin-top: 5px;
+      }
