@@ -7,52 +7,39 @@ let cakeButton=document.getElementById("cakeFavorite")
 
 
 let favorites= JSON.parse(localStorage.getItem("favorites")) || [];
-
-
-
-
-
-breadButton.addEventListener("click", function () {
-  if (!favorites.includes("Breads")) { 
-    favorites.push("Breads");
-    breadButton.textContent="Added to Favorites";
-  } else { favorites= favorites.filter(function(product) {
-    return product !=="Breads";
+function toggleFavorite(product, button) {
+if (!favorites.includes(product)) { 
+   favorites.push(product);
+  button.textContent="Added to Favorites";
+  
+}
+else {
+  favorites=favorites.filter(function(item) {
+    return item !==product;
   });
-  breadButton.textContent="Add To Favorites";
-         }
- localStorage.setItem("favorites", JSON.stringify(favorites));
+button.textContent="Add to favorites";
+}
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+
+
+
+breadButton.addEventListener("click", function() {
+  toggleFavorite("Breads", breadButton); 
 });
-    
 
 cookieButton.addEventListener("click", function() { 
-  if (!favorites.includes("Cookies and Pastries")) {
-    favorites.push("Cookies and Pastries"); 
-  cookieButton.textContent="Added to Favorites";
-  } else { favorites=favorites.filter(function(product) {
-    return product !== "Cookies and Pastries";
-  });
-  cookieButton.textContent="Add to Favorites";
-         }
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+  toggleFavorite("Cookies and Pastries", cookieButton);
 });
 
 cakeButton.addEventListener("click", function() { 
-  if(!favorites.includes("Cakes")) { 
-    favorites.push("Cakes");
-    cakeButton.textContent="Added to Favorites";
-  } else { favorites=favorites.filter(function(product) {
-    return product !== "Cakes";
-  });
-     cakeButton.textContent="Add to Favorites";    
-         }
-          localStorage.setItem("favorites", JSON.stringify(favorites));
+  toggleFavorite("Cakes", cakeButton);
          });
-  
-if (favorites.includes("Cookies and Pastries")) { 
-  cookieButton.textContent=("Added to Favorites");}
-
-if (favorites.includes("Cakes")){ 
-  cakeButton.textContent=("Added to Favorites");}
-  
-    
+function restoreFavorite(product, button) {
+   if (favorites.includes(product)) {
+     button.textContent="Added to Favorites";
+   }
+}
+restoreFavorite("Breads", breadButton);
+restoreFavorite("Cookies and Pastries", cookieButton);
+restoreFavorite("Cakes", cakeButton);
