@@ -5,8 +5,10 @@ let cookieButton=document.getElementById("cookieFavorite")
 let cakeButton=document.getElementById("cakeFavorite")
 
 
-
+let products= ["Breads", "Cookies and Pastries", "Cakes"];
 let favorites= JSON.parse(localStorage.getItem("favorites")) || [];
+
+
 function toggleFavorite(product, button) {
 if (!favorites.includes(product)) { 
    favorites.push(product);
@@ -25,21 +27,21 @@ button.textContent="Add to favorites";
 
 
 breadButton.addEventListener("click", function() {
-  toggleFavorite("Breads", breadButton); 
+  toggleFavorite(products[0], breadButton); 
 });
 
 cookieButton.addEventListener("click", function() { 
-  toggleFavorite("Cookies and Pastries", cookieButton);
+  toggleFavorite(products[1], cookieButton);
 });
 
 cakeButton.addEventListener("click", function() { 
-  toggleFavorite("Cakes", cakeButton);
+  toggleFavorite(products[2], cakeButton);
          });
 function restoreFavorite(product, button) {
    if (favorites.includes(product)) {
      button.textContent="Added to Favorites";
    }
 }
-restoreFavorite("Breads", breadButton);
-restoreFavorite("Cookies and Pastries", cookieButton);
-restoreFavorite("Cakes", cakeButton);
+restoreFavorite(products[0], breadButton);
+restoreFavorite(products[1], cookieButton);
+restoreFavorite(products[2], cakeButton);
